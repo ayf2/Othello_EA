@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Othello AI — Game Runner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <h1>🎮 Othello AI — Game Runner</h1>
+    <span class="header-sub">Configure and run agent matchups from the browser</span>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a href="/" class="nav-link">← Dashboard</a>
+    <a href="/play" class="nav-link">🕹️ Play vs AI</a>
+    <a href="/study" class="nav-link">🧪 Study</a>
+  </div>
+</div>
+
+<!-- ADD GAME -->
+<div class="runner-section">
+  <div class="chart-box">
+    <h2>➕ Add Game</h2>
+    <h3>Select an agent for each player, then add to the queue</h3>
+    <div class="add-game-form">
+      <div class="agent-select-group">
+        <label class="agent-label">Player 1 — Black</label>
+        <select id="agent1" class="agent-select"></select>
+      </div>
+      <span class="vs-badge">VS</span>
+      <div class="agent-select-group">
+        <label class="agent-label">Player 2 — White</label>
+        <select id="agent2" class="agent-select"></select>
+      </div>
+      <div class="agent-select-group runs-group">
+        <label class="agent-label">Runs</label>
+        <input type="number" id="runsInput" class="runs-input" value="1" min="1" max="9999">
+      </div>
+      <div class="agent-select-group time-limit-group">
+        <label class="agent-label">P1 Time/Move (s)</label>
+        <input type="number" id="timeLimitP1" class="runs-input" value="" step="any" placeholder="No limit">
+      </div>
+      <div class="agent-select-group time-limit-group">
+        <label class="agent-label">P2 Time/Move (s)</label>
+        <input type="number" id="timeLimitP2" class="runs-input" value="" step="any" placeholder="No limit">
+      </div>
+      <button id="addGameBtn" class="btn btn-primary">+ Add Game</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME QUEUE -->
+<div class="runner-section">
+  <div class="chart-box">
+    <div class="queue-header">
+      <div>
+        <h2>📋 Game Queue</h2>
+        <h3 id="queueCount">0 games queued</h3>
+      </div>
+      <div class="queue-controls">
+        <div class="agent-select-group" style="min-width:200px">
+          <label class="agent-label">Save to file</label>
+          <select id="targetFile" class="agent-select">
+            <option value="">New file (auto-name)</option>
+          </select>
+        </div>
+        <label class="vrun-toggle" title="Visual Run — watch AI games play out live in the browser">
+          <input type="checkbox" id="vrunToggle">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">VRun</span>
+        </label>
+        <button id="runBtn" class="btn btn-run" disabled>▶ Run All</button>
+        <button id="clearBtn" class="btn btn-secondary">Clear</button>
+      </div>
+    </div>
+    <div id="gameQueue" class="game-queue" style="display:none"></div>
+    <div id="emptyQueue" class="queue-empty">
+      No games in queue — add a matchup above to get started.
+    </div>
+  </div>
+</div>
+
+<!-- VRUN GAME DISPLAY -->
+<div id="vrunDisplay" class="runner-section" style="display:none">
+  <div class="chart-box">
+    <div class="vrun-header">
+      <div>
+        <h2 id="vrunTitle">Game 1 / 1</h2>
+        <h3 id="vrunSubtitle">Agent 1 vs Agent 2</h3>
+      </div>
+      <div id="vrunLive" class="run-indicator">
+        <span class="pulse-dot"></span>
+        <span>Live</span>
+      </div>
+    </div>
+
+    <!-- Score bar -->
+    <div style="padding:16px 0">
+      <div class="play-info-row">
+        <div class="play-player-info">
+          <span class="play-disc play-disc-black"></span>
+          <span class="play-player-name" id="vrunP1Name">Black</span>
+          <span class="play-score" id="vrunP1Score">2</span>
+        </div>
+        <div class="play-turn-badge play-turn-ai" id="vrunTurnBadge">Starting…</div>
+        <div class="play-player-info">
+          <span class="play-score" id="vrunP2Score">2</span>
+          <span class="play-player-name" id="vrunP2Name">White</span>
+          <span class="play-disc play-disc-white"></span>
+        </div>
+      </div>
+      <!-- Per-move time limit display -->
+      <div id="vrunTimerRow" class="vrun-timer-row" style="display:none">
+        <div class="vrun-timer-side">
+          <span class="vrun-timer-label" id="vrunP1TimerLabel">Black</span>
+          <div class="vrun-timer-clock" id="vrunP1Timer">
+            <svg class="vrun-timer-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V8a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 7.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+            <span id="vrunP1Time">—</span>
+          </div>
+          <div class="vrun-timer-bar-wrap">
+            <div class="vrun-timer-bar" id="vrunP1Bar" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="vrun-timer-vs">
+          <span class="vrun-timer-limit-value" id="vrunTimerLimitP1">—</span>
+          <span class="vrun-timer-limit-label">vs</span>
+          <span class="vrun-timer-limit-value" id="vrunTimerLimitP2">—</span>
+        </div>
+        <div class="vrun-timer-side">
+          <span class="vrun-timer-label" id="vrunP2TimerLabel">White</span>
+          <div class="vrun-timer-clock" id="vrunP2Timer">
+            <svg class="vrun-timer-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V8a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 7.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+            <span id="vrunP2Time">—</span>
+          </div>
+          <div class="vrun-timer-bar-wrap">
+            <div class="vrun-timer-bar" id="vrunP2Bar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Board with result overlay -->
+    <div class="vrun-board-area">
+      <div class="play-board-wrap">
+        <div id="vrunBoard" class="play-board"></div>
+      </div>
+      <div id="vrunResult" class="vrun-result-overlay" style="display:none">
+        <div class="vrun-result-card">
+          <div id="vrunResultIcon" style="font-size:3rem;margin-bottom:8px">🏆</div>
+          <h2 id="vrunResultTitle" style="color:#fff;font-size:1.5rem;margin-bottom:12px">Winner!</h2>
+          <div id="vrunResultScores"></div>
+          <p id="vrunResultNext" class="vrun-next-text">Next game starting…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Completed games history -->
+  <div id="vrunHistory" class="chart-box" style="display:none;margin-top:16px">
+    <h2>📊 Completed Games</h2>
+    <div id="vrunHistoryList" class="vrun-history-list"></div>
+  </div>
+</div>
+
+<!-- GAME RESULTS TABLE -->
+<div id="resultsSection" class="runner-section" style="display:none">
+  <div class="chart-box">
+    <h2>📊 Game Results</h2>
+    <h3 id="resultsCount">0 games completed</h3>
+    <div class="table-wrap" style="max-height:400px;overflow-y:auto;margin-top:16px">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Black (P1)</th>
+            <th>White (P2)</th>
+            <th>Score</th>
+            <th>Winner</th>
+            <th>Moves</th>
+            <th>P1 Avg Time</th>
+            <th>P2 Avg Time</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CONSOLE OUTPUT -->
+<div class="runner-section">
+  <div class="chart-box console-box">
+    <div class="console-header">
+      <div>
+        <h2>🖥️ Console Output</h2>
+        <h3 id="consoleStatus">Waiting to start…</h3>
+      </div>
+      <div id="runIndicator" class="run-indicator" style="display:none">
+        <span class="pulse-dot"></span>
+        <span>Running</span>
+      </div>
+    </div>
+    <div id="console" class="console">
+      <div class="console-placeholder">Console output will appear here when you run games…</div>
+    </div>
+  </div>
+</div>
+
+<!-- DATA MANAGEMENT -->
+<div class="runner-section">
+  <div class="chart-box">
+    <div class="data-mgmt-row">
+      <div>
+        <h2>🗃️ Data Management</h2>
+        <h3>Select a file to delete, or clear the default game_data.json</h3>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <div class="agent-select-group" style="min-width:220px">
+          <label class="agent-label">File to delete</label>
+          <select id="clearDataFile" class="agent-select">
+            <option value="">game_data.json (default)</option>
+          </select>
+        </div>
+        <button id="clearDataBtn" class="btn btn-danger">🗑️ Clear Data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="confirmOverlay" class="confirm-overlay" style="display:none">
+  <div class="confirm-box">
+    <div class="confirm-icon">⚠️</div>
+    <h2 class="confirm-title" id="confirmTitle">Clear All Game Data?</h2>
+    <p class="confirm-msg" id="confirmMsg">This will permanently delete every recorded game from <strong id="confirmFileName">game_data.json</strong>. This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button id="confirmCancel" class="btn btn-secondary">Cancel</button>
+      <button id="confirmOk" class="btn btn-danger">Yes, Delete All</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/runner.js"></script>
+</body>
+</html>

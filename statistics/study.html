@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Othello AI — Study Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <h1>🧪 Othello AI — Study Management</h1>
+    <span class="header-sub">Manage participants, generate study links, and merge data</span>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a href="/" class="nav-link">📊 Dashboard</a>
+    <a href="/runner" class="nav-link">🎮 Runner</a>
+    <a href="/play" class="nav-link">🕹️ Play vs AI</a>
+  </div>
+</div>
+
+<!-- ADD PARTICIPANT -->
+<div class="runner-section">
+  <div class="chart-box">
+    <h2>➕ Add Participant</h2>
+    <h3>Create a new participant and get their unique study link</h3>
+    <div class="add-game-form" style="margin-top:20px">
+      <div class="agent-select-group" style="max-width:300px">
+        <label class="agent-label">Participant Name / ID</label>
+        <input type="text" id="participantName" class="runs-input" style="text-align:left;font-weight:600" placeholder="e.g. P01">
+      </div>
+      <button id="addParticipantBtn" class="btn btn-primary" style="align-self:flex-end">+ Add Participant</button>
+    </div>
+    <div id="addFeedback" style="margin-top:12px;display:none"></div>
+  </div>
+</div>
+
+<!-- PARTICIPANTS TABLE -->
+<div class="runner-section">
+  <div class="chart-box">
+    <div class="queue-header">
+      <div>
+        <h2>👥 Participants</h2>
+        <h3 id="participantCount">0 participants</h3>
+      </div>
+      <button id="refreshBtn" class="btn btn-secondary">↻ Refresh</button>
+    </div>
+    <div id="participantTable"></div>
+    <div id="emptyParticipants" class="queue-empty">
+      No participants yet — add one above to get started.
+    </div>
+  </div>
+</div>
+
+<!-- MERGE FILES -->
+<div class="runner-section">
+  <div class="chart-box">
+    <h2>🔀 Merge Participant Files</h2>
+    <h3>Combine multiple participant data files into one</h3>
+    <div id="mergeChecklist" class="merge-checklist" style="margin-top:16px"></div>
+    <div id="emptyMerge" class="queue-empty" style="margin-top:16px">
+      Add at least 2 participants to enable merging.
+    </div>
+    <div class="add-game-form" style="margin-top:16px">
+      <div class="agent-select-group" style="max-width:300px">
+        <label class="agent-label">Output Filename</label>
+        <input type="text" id="mergeOutput" class="runs-input" style="text-align:left;font-weight:600" placeholder="e.g. all_participants">
+      </div>
+      <button id="mergeBtn" class="btn btn-primary" style="align-self:flex-end" disabled>🔀 Merge Selected</button>
+    </div>
+    <div id="mergeFeedback" style="margin-top:12px;display:none"></div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="confirmOverlay" class="confirm-overlay" style="display:none">
+  <div class="confirm-box">
+    <div class="confirm-icon">⚠️</div>
+    <h2 class="confirm-title" id="confirmTitle">Delete Participant?</h2>
+    <p class="confirm-msg" id="confirmMsg">This will permanently delete <strong id="confirmFileName"></strong> and all associated game data.</p>
+    <div class="confirm-actions">
+      <button id="confirmCancel" class="btn btn-secondary">Cancel</button>
+      <button id="confirmOk" class="btn btn-danger">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/study.js"></script>
+</body>
+</html>

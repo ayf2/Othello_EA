@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\caption{Statistical significance results — rq1.json}
+\label{tab:stats-rq1}
+\small
+\begin{tabular}{l r r l r r r r l}
+\toprule
+Matchup & Budget & $n$ & Record & Win\% [95\% CI] & Wilcoxon $p$ & Binomial $p$ & $r$ & Sig. \\
+\midrule
+Genetic v Minimax & 0.25s & 100 & 43/1/56 & 43% [34%--53%] & 0.0189 & 0.2276 & -0.272 & --- \\
+Genetic v Minimax & 0.5s & 100 & 40/0/60 & 40% [31%--50%] & 0.0027 & 0.0569 & -0.346 & --- \\
+Genetic v Minimax & 1.0s & 100 & 26/1/73 & 26% [18%--35%] & 0.0000 & 0.0000 & -0.580 & W,B \\
+Genetic v Minimax & 2.0s & 100 & 23/1/76 & 23% [16%--32%] & 0.0000 & 0.0000 & -0.619 & W,B \\
+Genetic v Random & 0.25s & 100 & 75/1/24 & 75% [66%--82%] & 0.0000 & 0.0000 & +0.675 & W,B \\
+Genetic v Random & 0.5s & 100 & 69/2/29 & 69% [59%--77%] & 0.0000 & 0.0001 & +0.626 & W,B \\
+Genetic v Random & 1.0s & 100 & 72/1/27 & 72% [63%--80%] & 0.0000 & 0.0000 & +0.726 & W,B \\
+Genetic v Random & 2.0s & 100 & 65/3/32 & 65% [55%--74%] & 0.0000 & 0.0010 & +0.628 & W,B \\
+Genetic v Rhea & 0.25s & 100 & 22/2/76 & 22% [15%--31%] & 0.0000 & 0.0000 & -0.724 & W,B \\
+Genetic v Rhea & 0.5s & 100 & 17/2/81 & 17% [11%--26%] & 0.0000 & 0.0000 & -0.815 & W,B \\
+Genetic v Rhea & 1.0s & 100 & 10/0/90 & 10% [6%--17%] & 0.0000 & 0.0000 & -0.864 & W,B \\
+Genetic v Rhea & 2.0s & 100 & 12/1/87 & 12% [7%--20%] & 0.0000 & 0.0000 & -0.843 & W,B \\
+Rhea v Minimax & 0.25s & 100 & 66/3/31 & 66% [56%--75%] & 0.0001 & 0.0005 & +0.452 & W,B \\
+Rhea v Minimax & 0.5s & 100 & 69/2/29 & 69% [59%--77%] & 0.0003 & 0.0001 & +0.423 & W,B \\
+Rhea v Minimax & 1.0s & 100 & 64/3/33 & 64% [54%--73%] & 0.0005 & 0.0022 & +0.406 & W,B \\
+Rhea v Minimax & 2.0s & 100 & 75/0/25 & 75% [66%--82%] & 0.0000 & 0.0000 & +0.586 & W,B \\
+Rhea v Random & 0.25s & 100 & 97/0/3 & 97% [92%--99%] & 0.0000 & 0.0000 & +0.997 & W,B \\
+Rhea v Random & 0.5s & 100 & 100/0/0 & 100% [96%--100%] & 0.0000 & 0.0000 & +1.000 & W,B \\
+Rhea v Random & 1.0s & 100 & 97/1/2 & 97% [92%--99%] & 0.0000 & 0.0000 & +0.994 & W,B \\
+Rhea v Random & 2.0s & 100 & 99/0/1 & 99% [95%--100%] & 0.0000 & 0.0000 & +0.998 & W,B \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\footnotesize{Bonferroni-adjusted $\alpha = 0.0025$ (20 comparisons). Sig: W~=~Wilcoxon signed-rank, B~=~binomial test. $r$~=~rank-biserial correlation (effect size).}}
+\end{table}

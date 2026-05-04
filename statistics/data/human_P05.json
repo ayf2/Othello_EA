@@ -1,0 +1,709 @@
+{
+  "games": [
+    {
+      "game_id": "1",
+      "timestamp": "2026-04-14T16:56:15.342338",
+      "matchup": "human_player vs rhea_agent",
+      "player_1_agent": "human_player",
+      "player_2_agent": "rhea_agent",
+      "player_1_score": 14,
+      "player_2_score": 50,
+      "winner": "rhea_agent",
+      "board_size": 8,
+      "total_moves": 60,
+      "player_1_times": [
+        3.9983,
+        12.5871,
+        2.7018,
+        6.169,
+        2.7137,
+        4.6604,
+        7.2278,
+        4.2707,
+        2.8324,
+        12.3154,
+        4.6345,
+        8.1556,
+        10.8606,
+        6.8292,
+        6.4223,
+        3.1208,
+        10.6911,
+        20.2675,
+        13.0555,
+        4.4121,
+        6.5908,
+        7.2892,
+        2.1429,
+        2.433,
+        4.4347,
+        10.5328,
+        1.7512,
+        2.161
+      ],
+      "player_2_times": [
+        0.812304,
+        0.814871,
+        0.810596,
+        0.814284,
+        0.812307,
+        0.818116,
+        0.810989,
+        0.814273,
+        0.814566,
+        0.810595,
+        0.817794,
+        0.82106,
+        0.816417,
+        0.813106,
+        0.821333,
+        0.811989,
+        0.812354,
+        0.811466,
+        0.815137,
+        0.812699,
+        0.820457,
+        0.819847,
+        0.816085,
+        0.815864,
+        0.812976,
+        0.812664,
+        0.810409,
+        0.81018,
+        0.810006,
+        0.807618,
+        0.805243,
+        0.460716
+      ],
+      "player_1_avg_time": 6.616479,
+      "player_2_avg_time": 0.80276,
+      "player_1_max_time": 20.2675,
+      "player_2_max_time": 0.821333,
+      "score_progression": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          19,
+          18
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          22,
+          19
+        ],
+        [
+          19,
+          23
+        ],
+        [
+          28,
+          15
+        ],
+        [
+          26,
+          18
+        ],
+        [
+          29,
+          16
+        ],
+        [
+          26,
+          20
+        ],
+        [
+          28,
+          19
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          26,
+          23
+        ],
+        [
+          20,
+          30
+        ],
+        [
+          26,
+          25
+        ],
+        [
+          23,
+          29
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          20,
+          34
+        ],
+        [
+          24,
+          31
+        ],
+        [
+          22,
+          34
+        ],
+        [
+          17,
+          40
+        ],
+        [
+          14,
+          44
+        ],
+        [
+          11,
+          48
+        ],
+        [
+          14,
+          46
+        ],
+        [
+          12,
+          49
+        ],
+        [
+          15,
+          47
+        ],
+        [
+          12,
+          51
+        ],
+        [
+          14,
+          50
+        ]
+      ],
+      "game_mode": "human_vs_ai",
+      "study": true,
+      "participant_id": "P05",
+      "true_agent": "rhea_agent",
+      "feedback": {
+        "difficulty": 6,
+        "aggressiveness": 5,
+        "predictability": 3,
+        "intelligence": 6,
+        "enjoyment": 7,
+        "style_description": "The AI was focused on corners, for example it was slowly shifting towards the left side of the board in what was clear to be an attempt to take control of the corners. The AI was also mildly aggressive as it was able to continuously make game-choices that turned the tables. Ultimately the AI did win in 14 moves so, it won quite quickly demonstrating its high intelligence."
+      }
+    },
+    {
+      "game_id": "2",
+      "timestamp": "2026-04-14T17:02:45.573253",
+      "matchup": "genetic_agent vs human_player",
+      "player_1_agent": "genetic_agent",
+      "player_2_agent": "human_player",
+      "player_1_score": 55,
+      "player_2_score": 9,
+      "winner": "genetic_agent",
+      "board_size": 8,
+      "total_moves": 60,
+      "player_1_times": [
+        0.952517,
+        0.952306,
+        0.951076,
+        0.953361,
+        0.000279,
+        0.950942,
+        0.952832,
+        0.952738,
+        0.946014,
+        0.954184,
+        0.954616,
+        0.952787,
+        0.953236,
+        0.953182,
+        0.955061,
+        0.95621,
+        0.956045,
+        0.951339,
+        0.95369,
+        0.952575,
+        0.95328,
+        0.952112,
+        0.953595,
+        0.952115,
+        0.951267,
+        0.951309,
+        0.950685,
+        0.744661,
+        0.537336,
+        0.28945,
+        2.7e-05
+      ],
+      "player_2_times": [
+        2.7716,
+        2.0161,
+        5.9403,
+        3.8997,
+        4.0044,
+        5.7668,
+        6.2031,
+        5.2035,
+        12.7795,
+        6.6064,
+        4.1838,
+        1.5361,
+        3.7426,
+        4.4063,
+        3.8336,
+        3.0795,
+        1.762,
+        3.5403,
+        1.3484,
+        1.9124,
+        2.359,
+        2.4037,
+        4.1407,
+        5.3693,
+        2.4075,
+        1.5772,
+        2.2317,
+        3.5202,
+        2.0094
+      ],
+      "player_1_avg_time": 0.849704,
+      "player_2_avg_time": 3.812245,
+      "player_1_max_time": 0.95621,
+      "player_2_max_time": 12.7795,
+      "score_progression": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          7,
+          19
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          8,
+          20
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          11,
+          19
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          12,
+          22
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          13,
+          23
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          20,
+          19
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          24,
+          17
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          24,
+          19
+        ],
+        [
+          23,
+          21
+        ],
+        [
+          28,
+          17
+        ],
+        [
+          27,
+          19
+        ],
+        [
+          32,
+          15
+        ],
+        [
+          31,
+          17
+        ],
+        [
+          33,
+          16
+        ],
+        [
+          28,
+          22
+        ],
+        [
+          32,
+          19
+        ],
+        [
+          28,
+          24
+        ],
+        [
+          33,
+          20
+        ],
+        [
+          29,
+          25
+        ],
+        [
+          33,
+          22
+        ],
+        [
+          31,
+          25
+        ],
+        [
+          34,
+          23
+        ],
+        [
+          32,
+          26
+        ],
+        [
+          36,
+          23
+        ],
+        [
+          35,
+          25
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          40,
+          22
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          55,
+          9
+        ]
+      ],
+      "game_mode": "human_vs_ai",
+      "study": true,
+      "participant_id": "P05",
+      "true_agent": "genetic_agent",
+      "feedback": {
+        "difficulty": 6,
+        "aggressiveness": 7,
+        "predictability": 2,
+        "intelligence": 6,
+        "enjoyment": 7,
+        "style_description": "The AI was greedy on the corners, it seemed to be closing in on my moves/checkers and felt that it dominated the board in fewer moves/much quicker hence being quite aggressive. The moves were also not predictable."
+      }
+    }
+  ],
+  "summary": {
+    "batches": [
+      {
+        "matchups": [
+          "human_player vs rhea_agent"
+        ],
+        "runs_per_matchup": 1,
+        "total_games": 1,
+        "timestamp": "2026-04-14T16:56:15.342590"
+      },
+      {
+        "matchups": [
+          "genetic_agent vs human_player"
+        ],
+        "runs_per_matchup": 1,
+        "total_games": 1,
+        "timestamp": "2026-04-14T17:02:45.573324"
+      }
+    ]
+  },
+  "last_updated": "2026-04-14T17:08:07.681803",
+  "end_of_study_survey": {
+    "experience": "none",
+    "preference": "game1",
+    "challenge": "game2",
+    "differences": "Game 2 opponent/AI felt more aggressive based off its playing style and the fact that the game went by faster. Additionally, while the Game 1 opponent tended to target corners, Game 2 did this in a much faster manner as it dominated and covered the board, especially at the corners.",
+    "comments": "good luck",
+    "submitted_at": "2026-04-14T17:08:07"
+  }
+}

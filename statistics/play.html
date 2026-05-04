@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Othello AI — Play vs AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <h1>🕹️ Othello AI — Play vs AI</h1>
+    <span class="header-sub">Challenge an AI agent to a game of Othello</span>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a href="/" class="nav-link">📊 Dashboard</a>
+    <a href="/runner" class="nav-link">🎮 Runner</a>
+    <a href="/study" class="nav-link">🧪 Study</a>
+  </div>
+</div>
+
+<!-- SETUP PANEL (shown before game starts) -->
+<div id="setupPanel" class="runner-section">
+  <div class="chart-box">
+    <h2>⚙️ Game Setup</h2>
+    <h3>Choose your opponent and side, then start the game</h3>
+    <div class="add-game-form" style="margin-top:20px">
+      <div class="agent-select-group">
+        <label class="agent-label">AI Opponent</label>
+        <select id="agentSelect" class="agent-select"></select>
+      </div>
+      <div class="agent-select-group">
+        <label class="agent-label">Play As</label>
+        <select id="sideSelect" class="agent-select">
+          <option value="1">⚫ Black (goes first)</option>
+          <option value="2">⚪ White (goes second)</option>
+        </select>
+      </div>
+      <button id="startBtn" class="btn btn-run" style="align-self:flex-end">▶ Start Game</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME AREA (hidden until game starts) -->
+<div id="gameArea" style="display:none">
+
+  <!-- Status bar -->
+  <div class="runner-section">
+    <div class="chart-box play-status-bar">
+      <div class="play-info-row">
+        <div class="play-player-info" id="p1Info">
+          <span class="play-disc play-disc-black"></span>
+          <span class="play-player-name" id="p1Name">Black</span>
+          <span class="play-score" id="p1Score">2</span>
+        </div>
+        <div class="play-turn-badge" id="turnBadge">Your Turn</div>
+        <div class="play-player-info" id="p2Info">
+          <span class="play-score" id="p2Score">2</span>
+          <span class="play-player-name" id="p2Name">White</span>
+          <span class="play-disc play-disc-white"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Board + move log -->
+  <div class="play-layout">
+    <div class="play-board-wrap">
+      <div id="board" class="play-board"></div>
+    </div>
+    <div class="play-sidebar">
+      <div class="chart-box play-log-box">
+        <h2>📝 Move Log</h2>
+        <div id="moveLog" class="play-move-log">
+          <div class="console-placeholder" style="padding:30px 0">Moves will appear here…</div>
+        </div>
+      </div>
+      <button id="newGameBtn" class="btn btn-primary" style="width:100%;margin-top:12px;display:none">🔄 New Game</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- STUDY QUESTIONNAIRE MODAL -->
+<div id="studyQuestionnaireOverlay" class="confirm-overlay" style="display:none">
+  <div class="confirm-box" style="max-width:540px;text-align:left">
+    <h2 class="confirm-title" style="text-align:center">Post-Game Questionnaire</h2>
+    <p style="text-align:center;color:#94a3b8;margin-bottom:24px">
+      Please rate the AI opponent you just played against.
+    </p>
+
+    <div style="margin-bottom:20px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        1. How difficult was this opponent?
+      </label>
+      <div style="display:flex;justify-content:space-between;gap:4px" id="q-difficulty"></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:4px">
+        <span>Very Easy</span><span>Very Hard</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        2. How aggressive was the opponent's playing style?
+      </label>
+      <div style="display:flex;justify-content:space-between;gap:4px" id="q-aggressiveness"></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:4px">
+        <span>Very Passive</span><span>Very Aggressive</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        3. How predictable were the opponent's moves?
+      </label>
+      <div style="display:flex;justify-content:space-between;gap:4px" id="q-predictability"></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:4px">
+        <span>Very Unpredictable</span><span>Very Predictable</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        4. How intelligent did the AI opponent seem?
+      </label>
+      <div style="display:flex;justify-content:space-between;gap:4px" id="q-intelligence"></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:4px">
+        <span>Not At All Intelligent</span><span>Highly Intelligent</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        5. How enjoyable was this game?
+      </label>
+      <div style="display:flex;justify-content:space-between;gap:4px" id="q-enjoyment"></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:4px">
+        <span>Not At All Enjoyable</span><span>Very Enjoyable</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:24px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        6. Describe the AI's playing style in a few words: <span style="color:#ef4444">*</span>
+      </label>
+      <textarea id="q-style" rows="3"
+        style="width:100%;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;padding:10px;font-size:14px;resize:vertical"
+        placeholder="e.g. focused on corners, aggressive early, defensive…"></textarea>
+    </div>
+
+    <button id="submitFeedbackBtn" class="btn btn-run" style="width:100%">Submit &amp; Continue</button>
+  </div>
+</div>
+
+<!-- GAME OVER MODAL -->
+<div id="gameOverOverlay" class="confirm-overlay" style="display:none">
+  <div class="confirm-box" style="max-width:460px">
+    <div class="confirm-icon" id="gameOverIcon">🏆</div>
+    <h2 class="confirm-title" id="gameOverTitle">Game Over</h2>
+    <p class="confirm-msg" id="gameOverMsg"></p>
+    <div class="play-final-scores" id="gameOverScores"></div>
+    <div class="confirm-actions" style="margin-top:24px">
+      <button id="modalNewGame" class="btn btn-primary">🔄 Play Again</button>
+      <button id="modalDashboard" class="btn btn-secondary">📊 Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- END-OF-STUDY SURVEY MODAL -->
+<div id="endOfStudyOverlay" class="confirm-overlay" style="display:none">
+  <div class="confirm-box" style="max-width:580px;text-align:left;max-height:90vh;overflow-y:auto">
+    <h2 class="confirm-title" style="text-align:center">End-of-Study Survey</h2>
+    <p style="text-align:center;color:#94a3b8;margin-bottom:24px">
+      Thank you for completing both games. Please answer these final questions.
+    </p>
+
+    <div style="margin-bottom:20px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        1. How would you rate your experience with Othello before this study?
+      </label>
+      <select id="eos-experience"
+        style="width:100%;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;padding:10px;font-size:14px">
+        <option value="">— Select —</option>
+        <option value="none">Never played before this study</option>
+        <option value="beginner">Played a few times casually</option>
+        <option value="intermediate">Play occasionally</option>
+        <option value="experienced">Play regularly or competitively</option>
+      </select>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        2. Which opponent did you prefer playing against?
+      </label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="eos-preference"></div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        3. Which opponent felt more challenging?
+      </label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="eos-challenge"></div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        4. Did you notice any differences between the two opponents' playing styles? <span style="color:#ef4444">*</span>
+      </label>
+      <textarea id="eos-differences" rows="3"
+        style="width:100%;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;padding:10px;font-size:14px;resize:vertical"
+        placeholder="Describe any differences you noticed between the two AI opponents…"></textarea>
+    </div>
+
+    <div style="margin-bottom:24px">
+      <label style="font-weight:600;display:block;margin-bottom:8px">
+        5. Any additional comments about your experience? <span style="color:#64748b;font-weight:400">(optional)</span>
+      </label>
+      <textarea id="eos-comments" rows="2"
+        style="width:100%;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;padding:10px;font-size:14px;resize:vertical"
+        placeholder="Any other thoughts…"></textarea>
+    </div>
+
+    <button id="submitEndOfStudyBtn" class="btn btn-run" style="width:100%">Submit &amp; Finish</button>
+  </div>
+</div>
+
+<!-- STUDY COMPLETE SCREEN -->
+<div id="studyCompleteOverlay" class="confirm-overlay" style="display:none">
+  <div class="confirm-box" style="max-width:460px;text-align:center">
+    <div style="font-size:3rem;margin-bottom:16px">&#127881;</div>
+    <h2 class="confirm-title">Study Complete</h2>
+    <p style="color:#94a3b8;margin-bottom:8px;line-height:1.6">
+      Thank you for participating! Your responses have been recorded.
+    </p>
+    <p style="color:#64748b;font-size:0.9rem">
+      You may now close this page.
+    </p>
+  </div>
+</div>
+
+<script src="js/play.js"></script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "n_conditions": 12,
+  "n_games_total": 600,
+  "conditions": [
+    {
+      "matchup": "genetic_agent vs minimax_agent",
+      "time_limit_player_1_seconds": null,
+      "time_limit_player_2_seconds": 1.0,
+      "minimax_depth": 1,
+      "n_games": 50,
+      "draws": 1,
+      "winners": [
+        {
+          "agent": "genetic_agent",
+          "wins": 31,
+          "win_rate": 0.62,
+          "wilson_95_ci": [
+            0.4815,
+            0.7414
+          ]
+        },
+        {
+          "agent": "minimax_agent",
+          "wins": 18,
+          "win_rate": 0.36,
+          "wilson_95_ci": [
+            0.2414,
+            0.4986
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": -12.88,
+        "stdev": 32.792,
+        "min": -59,
+        "max": 61
+      },
+      "moves_per_game": {
+        "mean": 59.88,
+        "stdev": 0.33
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.0033,
+        "player_2_mean": 0.8576
+      }
+    },
+    {
+      "matchup": "genetic_agent vs minimax_agent",
+      "time_limit_player_1_seconds": null,
+      "time_limit_player_2_seconds": 1.0,
+      "minimax_depth": 3,
+      "n_games": 50,
+      "draws": 0,
+      "winners": [
+        {
+          "agent": "genetic_agent",
+          "wins": 14,
+          "win_rate": 0.28,
+          "wilson_95_ci": [
+            0.1747,
+            0.4167
+          ]
+        },
+        {
+          "agent": "minimax_agent",
+          "wins": 36,
+          "win_rate": 0.72,
+          "wilson_95_ci": [
+            0.5833,
+            0.8253
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": 21.44,
+        "stdev": 39.133,
+        "min": -56,
+        "max": 63
+      },
+      "moves_per_game": {
+        "mean": 58.8,
+        "stdev": 3.39
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.0742,
+        "player_2_mean": 0.8243
+      }
+    },
+    {
+      "matchup": "genetic_agent vs minimax_agent",
+      "time_limit_player_1_seconds": null,
+      "time_limit_player_2_seconds": 1.0,
+      "minimax_depth": 5,
+      "n_games": 50,
+      "draws": 0,
+      "winners": [
+        {
+          "agent": "minimax_agent",
+          "wins": 50,
+          "win_rate": 1.0,
+          "wilson_95_ci": [
+            0.9286,
+            1.0
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": 41.2,
+        "stdev": 13.186,
+        "min": 6,
+        "max": 63
+      },
+      "moves_per_game": {
+        "mean": 56.52,
+        "stdev": 6.27
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.8097,
+        "player_2_mean": 0.6924
+      }
+    },
+    {
+      "matchup": "genetic_agent vs minimax_agent",
+      "time_limit_player_1_seconds": 1.0,
+      "time_limit_player_2_seconds": null,
+      "minimax_depth": 1,
+      "n_games": 50,
+      "draws": 0,
+      "winners": [
+        {
+          "agent": "genetic_agent",
+          "wins": 9,
+          "win_rate": 0.18,
+          "wilson_95_ci": [
+            0.0977,
+            0.308
+          ]
+        },
+        {
+          "agent": "minimax_agent",
+          "wins": 41,
+          "win_rate": 0.82,
+          "wilson_95_ci": [
+            0.692,
+            0.9023
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": -15.58,
+        "stdev": 29.269,
+        "min": -55,
+        "max": 52
+      },
+      "moves_per_game": {
+        "mean": 59.78,
+        "stdev": 1.28
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.8581,
+        "player_2_mean": 0.0026
+      }
+    },
+    {
+      "matchup": "genetic_agent vs minimax_agent",
+      "time_limit_player_1_seconds": 1.0,
+      "time_limit_player_2_seconds": null,
+      "minimax_depth": 3,
+      "n_games": 50,
+      "draws": 0,
+      "winners": [
+        {
+          "agent": "genetic_agent",
+          "wins": 16,
+          "win_rate": 0.32,
+          "wilson_95_ci": [
+            0.2076,
+            0.4581
+          ]
+        },
+        {
+          "agent": "minimax_agent",
+          "wins": 34,
+          "win_rate": 0.68,
+          "wilson_95_ci": [
+            0.5419,
+            0.7924
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": -13.48,
+        "stdev": 35.093,
+        "min": -64,
+        "max": 47
+      },
+      "moves_per_game": {
+        "mean": 58.76,
+        "stdev": 3.83
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.7805,
+        "player_2_mean": 0.072
+      }
+    },
+    {
+      "matchup": "genetic_agent vs minimax_agent",
+      "time_limit_player_1_seconds": 1.0,
+      "time_limit_player_2_seconds": null,
+      "minimax_depth": 5,
+      "n_games": 50,
+      "draws": 0,
+      "winners": [
+        {
+          "agent": "minimax_agent",
+          "wins": 50,
+          "win_rate": 1.0,
+          "wilson_95_ci": [
+            0.9286,
+            1.0
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": -44.84,
+        "stdev": 11.893,
+        "min": -61,
+        "max": -16
+      },
+      "moves_per_game": {
+        "mean": 54.36,
+        "stdev": 7.58
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.7035,
+        "player_2_mean": 0.5665
+      }
+    },
+    {
+      "matchup": "minimax_agent vs rhea_agent",
+      "time_limit_player_1_seconds": null,
+      "time_limit_player_2_seconds": 1.0,
+      "minimax_depth": 1,
+      "n_games": 50,
+      "draws": 0,
+      "winners": [
+        {
+          "agent": "minimax_agent",
+          "wins": 1,
+          "win_rate": 0.02,
+          "wilson_95_ci": [
+            0.0035,
+            0.105
+          ]
+        },
+        {
+          "agent": "rhea_agent",
+          "wins": 49,
+          "win_rate": 0.98,
+          "wilson_95_ci": [
+            0.895,
+            0.9965
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": -47.74,
+        "stdev": 13.837,
+        "min": -64,
+        "max": 10
+      },
+      "moves_per_game": {
+        "mean": 59.9,
+        "stdev": 0.58
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.0014,
+        "player_2_mean": 0.7825
+      }
+    },
+    {
+      "matchup": "minimax_agent vs rhea_agent",
+      "time_limit_player_1_seconds": null,
+      "time_limit_player_2_seconds": 1.0,
+      "minimax_depth": 3,
+      "n_games": 50,
+      "draws": 2,
+      "winners": [
+        {
+          "agent": "minimax_agent",
+          "wins": 17,
+          "win_rate": 0.34,
+          "wilson_95_ci": [
+            0.2244,
+            0.4785
+          ]
+        },
+        {
+          "agent": "rhea_agent",
+          "wins": 31,
+          "win_rate": 0.62,
+          "wilson_95_ci": [
+            0.4815,
+            0.7414
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": -8.98,
+        "stdev": 26.71,
+        "min": -48,
+        "max": 55
+      },
+      "moves_per_game": {
+        "mean": 59.94,
+        "stdev": 0.24
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.0726,
+        "player_2_mean": 0.7798
+      }
+    },
+    {
+      "matchup": "minimax_agent vs rhea_agent",
+      "time_limit_player_1_seconds": null,
+      "time_limit_player_2_seconds": 1.0,
+      "minimax_depth": 5,
+      "n_games": 50,
+      "draws": 1,
+      "winners": [
+        {
+          "agent": "minimax_agent",
+          "wins": 35,
+          "win_rate": 0.7,
+          "wilson_95_ci": [
+            0.5625,
+            0.809
+          ]
+        },
+        {
+          "agent": "rhea_agent",
+          "wins": 14,
+          "win_rate": 0.28,
+          "wilson_95_ci": [
+            0.1747,
+            0.4167
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": 17.52,
+        "stdev": 26.196,
+        "min": -38,
+        "max": 61
+      },
+      "moves_per_game": {
+        "mean": 59.28,
+        "stdev": 2.42
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 1.4647,
+        "player_2_mean": 0.7595
+      }
+    },
+    {
+      "matchup": "minimax_agent vs rhea_agent",
+      "time_limit_player_1_seconds": 1.0,
+      "time_limit_player_2_seconds": null,
+      "minimax_depth": 1,
+      "n_games": 50,
+      "draws": 1,
+      "winners": [
+        {
+          "agent": "minimax_agent",
+          "wins": 1,
+          "win_rate": 0.02,
+          "wilson_95_ci": [
+            0.0035,
+            0.105
+          ]
+        },
+        {
+          "agent": "rhea_agent",
+          "wins": 48,
+          "win_rate": 0.96,
+          "wilson_95_ci": [
+            0.8654,
+            0.989
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": 34.86,
+        "stdev": 16.912,
+        "min": -4,
+        "max": 64
+      },
+      "moves_per_game": {
+        "mean": 59.94,
+        "stdev": 0.24
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.7839,
+        "player_2_mean": 0.0018
+      }
+    },
+    {
+      "matchup": "minimax_agent vs rhea_agent",
+      "time_limit_player_1_seconds": 1.0,
+      "time_limit_player_2_seconds": null,
+      "minimax_depth": 3,
+      "n_games": 50,
+      "draws": 2,
+      "winners": [
+        {
+          "agent": "minimax_agent",
+          "wins": 12,
+          "win_rate": 0.24,
+          "wilson_95_ci": [
+            0.143,
+            0.3741
+          ]
+        },
+        {
+          "agent": "rhea_agent",
+          "wins": 36,
+          "win_rate": 0.72,
+          "wilson_95_ci": [
+            0.5833,
+            0.8253
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": 14.94,
+        "stdev": 23.732,
+        "min": -32,
+        "max": 56
+      },
+      "moves_per_game": {
+        "mean": 59.94,
+        "stdev": 0.31
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.7859,
+        "player_2_mean": 0.0654
+      }
+    },
+    {
+      "matchup": "minimax_agent vs rhea_agent",
+      "time_limit_player_1_seconds": 1.0,
+      "time_limit_player_2_seconds": null,
+      "minimax_depth": 5,
+      "n_games": 50,
+      "draws": 0,
+      "winners": [
+        {
+          "agent": "minimax_agent",
+          "wins": 47,
+          "win_rate": 0.94,
+          "wilson_95_ci": [
+            0.8378,
+            0.9794
+          ]
+        },
+        {
+          "agent": "rhea_agent",
+          "wins": 3,
+          "win_rate": 0.06,
+          "wilson_95_ci": [
+            0.0206,
+            0.1622
+          ]
+        }
+      ],
+      "score_difference": {
+        "mean": -30.5,
+        "stdev": 20.8,
+        "min": -64,
+        "max": 20
+      },
+      "moves_per_game": {
+        "mean": 58.66,
+        "stdev": 3.95
+      },
+      "average_time_per_move_seconds": {
+        "player_1_mean": 0.7491,
+        "player_2_mean": 0.8059
+      }
+    }
+  ]
+}
