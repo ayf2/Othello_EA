@@ -23,9 +23,11 @@ The Othello game engine (board representation, move generation, move execution, 
 
 Python dependencies are listed in `requirements.txt`:
 
-- numpy
-- matplotlib
+- click
 - flask
+- matplotlib
+- numpy
+- pytest
 - scipy
 - tqdm
 
