@@ -78,6 +78,8 @@ Then open a browser at the corresponding page:
 | Play vs AI (free play) | <http://localhost:8080/play> |
 | Human study management | <http://localhost:8080/study> |
 
+On a fresh install, the dashboard's file selector lists every JSON in `statistics/data/`. Opening `rq1_demo.json` or `rq3_demo.json` shows worked examples of the RQ1 and RQ3 charts straight away (3 games per matchup, ~1.5 MB each); the human-study files are also loadable individually. The aggregated `rq1_summary.json` / `rq3_summary.json` files are not dashboard-renderable on their own (they hold pre-computed summary statistics rather than per-game records); they are intended for direct inspection to verify the exact numbers reported in the dissertation.
+
 ### 3.3 Automated Experiments (Reproducing Dissertation Results)
 
 All experiments use a fixed random seed (`--seed 42`) for reproducibility. Per-game results are written to `statistics/data/<output>.json`.
@@ -141,6 +143,8 @@ python statistics/collect_stats.py --runs 30 --seed 42 \
 Total: ≈ 1.5 hours of CPU time.
 
 > The full RQ1 and RQ3 raw logs (`rq1.json` ~305 MB, `rq3.json` ~78 MB) are not included in the submission ZIP because of the 40 MB size limit. They can be regenerated from the commands above using the same random seeds, or downloaded separately if a link is provided alongside the submission. Compact aggregated summaries (`rq1_summary.json`, `rq3_summary.json`) containing per-matchup win rates and statistical summaries are included in the ZIP and are sufficient to reproduce all tables and figures in the report.
+>
+> Two smaller demonstration files are also bundled (`rq1_demo.json`, ~1.5 MB; `rq3_demo.json`, ~1.4 MB). These each contain 3 games per matchup (vs the full 30) and use the same random seed, so they reproduce the same trends as the full runs at a fraction of the size. They are the easiest way to see the dashboard render the RQ1 / RQ3 charts end-to-end without waiting for a full reproduction.
 
 ### 3.4 Statistical Analysis
 
