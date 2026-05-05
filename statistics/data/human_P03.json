@@ -327,7 +327,7 @@
       ],
       "game_mode": "human_vs_ai",
       "study": true,
-      "participant_id": "p03",
+      "participant_id": "P03",
       "true_agent": "genetic_agent",
       "feedback": {
         "difficulty": 4,
@@ -665,7 +665,7 @@
       ],
       "game_mode": "human_vs_ai",
       "study": true,
-      "participant_id": "p03",
+      "participant_id": "P03",
       "true_agent": "rhea_agent",
       "feedback": {
         "difficulty": 3,

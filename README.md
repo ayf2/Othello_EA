@@ -152,7 +152,17 @@ python statistics/stat_tests.py -f rq1 rq3
 
 Test summaries are printed to stdout and written to `statistics/results/`.
 
-### 3.5 Running the Human Study
+### 3.5 Running the Test Suite
+
+The unit tests live in `tests/` and run with `pytest` from the project root:
+
+```bash
+pytest tests/
+```
+
+The suite covers the game-logic helpers, the shared feature pipeline used by both evolutionary agents, and the numerical helpers in the statistical-analysis module. It finishes in under a second.
+
+### 3.6 Running the Human Study
 
 1. Start the Flask server (Section 3.2).
 2. Open `http://localhost:8080/study`.
@@ -188,6 +198,7 @@ diss/
 │   ├── js/, css/             Frontend
 │   ├── data/                 Experiment results (JSON)
 │   └── results/              Statistical test output
+├── tests/                    pytest suite (helpers, features, stat_tests)
 ├── helpers.py                Game logic (move generation, execution)
 ├── world.py                  Game flow management
 ├── simulator.py              CLI game simulator
